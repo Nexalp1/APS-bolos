@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aps Bolos Caseiros - Feito com Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .font-main {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.1) 0%, rgba(255, 255, 255, 0.9) 50%, rgba(251, 207, 232, 0.1) 100%),
+                        radial-gradient(circle at 20% 80%, rgba(244, 114, 182, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(251, 207, 232, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(249, 168, 212, 0.08) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="%23f472b6" opacity="0.03"/><circle cx="80" cy="40" r="1" fill="%23ec4899" opacity="0.02"/><circle cx="40" cy="80" r="1" fill="%23f472b6" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        .pulse-soft {
+            animation: pulse-soft 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fade-in-up 1s ease-out forwards;
+        }
+        
+        @keyframes fade-in-up {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(244, 114, 182, 0.15);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse-whatsapp 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-whatsapp {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .cake-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fef7ff 100%);
+            border: 1px solid rgba(244, 114, 182, 0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .cake-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(244, 114, 182, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .cake-card:hover::before {
+            left: 100%;
+        }
+        
+        .cake-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(244, 114, 182, 0.15), 0 0 0 1px rgba(244, 114, 182, 0.1);
+            border-color: rgba(244, 114, 182, 0.2);
+        }
+        
+        .cake-image {
+            background: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cake-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .cake-card:hover .cake-image img {
+            transform: scale(1.05);
+        }
+        
+        .cake-image-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 20px;
+            height: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.4);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: rotate(10deg) scale(1.2);
+            filter: brightness(1.2);
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            transform: scale(0.7) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-image {
+            width: 500px;
+            height: 500px;
+            max-width: 80vw;
+            max-height: 80vh;
+            border-radius: 20px;
+            position: relative;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: shimmer-border 3s ease-in-out infinite;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .modal-image-placeholder {
+            color: #9ca3af;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        @keyframes shimmer-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244, 114, 182, 0),
+                           0 0 0 0 rgba(255, 255, 255, 0),
+                           0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            25% {
+                box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.8),
+                           0 0 0 6px rgba(255, 255, 255, 0.6),
+                           0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(244, 114, 182, 1),
+                           0 0 0 12px rgba(255, 255, 255, 0.8),
+                           0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            75% {
+                box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.8),
+                           0 0 0 6px rgba(255, 255, 255, 0.6),
+                           0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 114, 182, 0),
+                           0 0 0 0 rgba(255, 255, 255, 0),
+                           0 25px 50px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.4);
+            z-index: 10001;
+        }
+        
+        .modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 30px rgba(244, 114, 182, 0.6);
+        }
+        
+        .modal-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 30px 20px 20px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .modal-price {
+            font-size: 1.25rem;
+            color: #f472b6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="font-main bg-white">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md shadow-lg border-b border-pink-100/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-5">
+                <div class="flex items-center">
+                    <div class="text-2xl sm:text-3xl font-cursive font-bold text-gray-800 relative">
+                        <span class="text-pink-500 drop-shadow-sm">Aps</span> 
+                        <span class="bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">Bolos Caseiros</span>
+                        <div class="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-pink-400 to-transparent opacity-60"></div>
+                    </div>
+                </div>
+                <a href="https://wa.me/5516991861943?text=Olá! Gostaria de fazer um pedido dos bolos caseiros da Aps!" target="_blank" rel="noopener noreferrer" class="btn-primary text-white px-8 py-3 rounded-full font-medium text-sm sm:text-base shadow-lg inline-block">
+                    Peça Agora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-96 flex items-center justify-center py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-cursive font-bold text-gray-800 mb-6 fade-in-up">
+                Bem-vindo à <span class="text-pink-500">Aps Bolos Caseiros!</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-700 mb-8 leading-relaxed fade-in-up" style="animation-delay: 0.2s;">
+                Cada bolo que sai da nossa cozinha é feito com amor, carinho e aquele sabor de casa que aquece o coração.
+            </p>
+            <p class="text-base sm:text-lg text-gray-600 mb-10 fade-in-up" style="animation-delay: 0.4s;">
+                Aqui, acreditamos que um bom bolo transforma qualquer momento em algo especial. Escolha o seu favorito e sinta o gostinho da verdadeira tradição caseira!
+            </p>
+            <a href="https://wa.me/5516991861943?text=Olá! Gostaria de fazer um pedido dos bolos caseiros da Aps!" target="_blank" rel="noopener noreferrer" class="btn-primary text-white px-8 py-4 rounded-full font-medium text-lg pulse-soft fade-in-up inline-block" style="animation-delay: 0.6s;">
+                Peça Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 sm:py-20 bg-gradient-to-b from-white via-pink-50/30 to-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-pink-100/20 via-transparent to-pink-100/20"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <h2 class="text-4xl sm:text-5xl font-cursive font-bold bg-gradient-to-r from-gray-800 to-pink-600 bg-clip-text text-transparent mb-8">
+                        Quem somos
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-xl text-gray-700 leading-relaxed font-medium">
+                            Na <span class="text-pink-500 font-semibold bg-pink-50 px-2 py-1 rounded-lg">Aps Bolos Caseiros</span>, fazemos o simples com perfeição.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Nossa paixão é transformar receitas tradicionais em experiências inesquecíveis. Trabalhamos com ingredientes selecionados, cuidado em cada detalhe e o toque especial de quem ama o que faz.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Cada fatia dos nossos bolos carrega o sabor da dedicação, da família e das memórias que só um bolo caseiro pode trazer.
+                        </p>
+                    </div>
+                </div>
+                <div class="fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-pink-100 via-pink-200 to-pink-300 rounded-3xl p-12 h-96 flex items-center justify-center shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6 filter drop-shadow-lg">👩‍🍳</div>
+                                <p class="text-pink-800 font-semibold text-lg">Feito com amor e carinho</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-pink-200 rounded-full opacity-60 animate-pulse"></div>
+                        <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-pink-300 rounded-full opacity-40 animate-pulse" style="animation-delay: 1s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="cardapio" class="py-20 sm:py-24 bg-gradient-to-b from-white to-gray-50 relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50/30 via-transparent to-pink-50/30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-cursive font-bold bg-gradient-to-r from-gray-800 via-pink-600 to-gray-800 bg-clip-text text-transparent mb-6">
+                    Nosso Cardápio
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">Sabores que despertam memórias afetivas e momentos especiais</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-400 to-pink-600 mx-auto mt-6 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Cake Cards - SUBSTITUA AS URLs DAS IMAGENS -->
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_coco.png" alt="Toalha Felpuda" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Toalha Felpuda</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 45,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_ninho_nutela.png" alt="Leite Ninho com Nutella" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Leite Ninho com Nutella</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 45,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo.yogurtemorango.png" alt="Iogurte de Morango" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Iogurte de Morango</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_cenoura.png" alt="Cenoura" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Cenoura</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_redvelvet.png" alt="Red Velvet" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Red Velvet</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 45,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_limao.png" alt="Limão" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Limão</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_churros.png" alt="Churros" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Churros</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_brigadeiro.png" alt="Brigadeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Brigadeiro</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_pacoca.jpeg" alt="Paçoca" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Paçoca</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_fuba_goiabada.jpeg" alt="Fubá com Goiabada" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Fubá com Goiabada</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_pamonha.jpeg" alt="Pamonha" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Pamonha</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 45,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_milho.jpeg" alt="Milho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Milho</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_abacaxi.jpeg" alt="Abacaxi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Abacaxi</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_banana.jpeg" alt="Banana" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Banana</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_laka.jpeg" alt="Laka" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Laka</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_ninho.jpeg" alt="Leite Ninho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Leite Ninho</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+                
+                <div class="cake-card rounded-xl overflow-hidden hover-lift">
+                    <div class="cake-image h-48">
+                        <img src="bolo_maracuja.jpeg" alt="Maracujá" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="cake-image-placeholder" style="display: none;">
+                            Adicione a imagem<br>do bolo aqui
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-gray-800 mb-2">Maracujá</h3>
+                        <p class="text-pink-500 font-bold text-lg">R$ 35,00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <div class="inline-flex items-center bg-gray-50 rounded-lg px-4 py-3 text-gray-600">
+                    <span class="text-lg mr-2">⚠️</span>
+                    <span class="text-sm">Em alguns bolos, temos a opção de não colocar calda. Entre em contato para saber mais.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-2xl font-cursive font-bold mb-6">
+                    <span class="text-pink-400">Aps</span> Bolos Caseiros
+                </div>
+                <div class="flex justify-center mb-8">
+                    <a href="https://www.instagram.com/aps.boloscaseiros?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-icon text-pink-400 hover:text-pink-300 p-3 bg-gray-700 rounded-full transition-all duration-300 hover:bg-pink-500 hover:scale-110">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    © 2025 Aps Bolos Caseiros. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalImage" class="modal-image">
+                <img id="modalImageSrc" src="" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="modal-image-placeholder" style="display: none;">
+                    Imagem não disponível
+                </div>
+            </div>
+            <div class="modal-info">
+                <div id="modalTitle" class="modal-title">Nome do Bolo</div>
+                <div id="modalPrice" class="modal-price">R$ 35,00</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5516991861943?text=Olá! Gostaria de fazer um pedido dos bolos caseiros da Aps!" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+        <div class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition-colors">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.465 3.516"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Modal functionality
+        const cakeData = [
+            { name: 'Toalha Felpuda', price: 'R$ 45,00' },
+            { name: 'Leite Ninho com Nutella', price: 'R$ 45,00' },
+            { name: 'Iogurte de Morango', price: 'R$ 35,00' },
+            { name: 'Cenoura', price: 'R$ 35,00' },
+            { name: 'Red Velvet', price: 'R$ 45,00' },
+            { name: 'Limão', price: 'R$ 35,00' },
+            { name: 'Churros', price: 'R$ 35,00' },
+            { name: 'Brigadeiro', price: 'R$ 35,00' },
+            { name: 'Paçoca', price: 'R$ 35,00' },
+            { name: 'Fubá com Goiabada', price: 'R$ 35,00' },
+            { name: 'Pamonha', price: 'R$ 45,00' },
+            { name: 'Milho', price: 'R$ 35,00' },
+            { name: 'Abacaxi', price: 'R$ 35,00' },
+            { name: 'Banana', price: 'R$ 35,00' },
+            { name: 'Laka', price: 'R$ 35,00' },
+            { name: 'Leite Ninho', price: 'R$ 35,00' },
+            { name: 'Maracujá', price: 'R$ 35,00' }
+        ];
+
+        function openModal(index) {
+            const modal = document.getElementById('imageModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPrice = document.getElementById('modalPrice');
+            const modalImageSrc = document.getElementById('modalImageSrc');
+            const modalImagePlaceholder = document.querySelector('#modalImage .modal-image-placeholder');
+            const cakeCards = document.querySelectorAll('.cake-card');
+            const selectedCard = cakeCards[index];
+            const cardImage = selectedCard.querySelector('.cake-image img');
+            
+            modalTitle.textContent = cakeData[index].name;
+            modalPrice.textContent = cakeData[index].price;
+            
+            // Verifica se a imagem do card está visível e carregada
+            if (cardImage && cardImage.style.display !== 'none' && cardImage.src && !cardImage.src.includes('URL_DA_IMAGEM_AQUI') && cardImage.complete && cardImage.naturalHeight !== 0) {
+                modalImageSrc.src = cardImage.src;
+                modalImageSrc.alt = cardImage.alt;
+                modalImageSrc.style.display = 'block';
+                modalImagePlaceholder.style.display = 'none';
+            } else {
+                modalImageSrc.style.display = 'none';
+                modalImagePlaceholder.style.display = 'flex';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Add click event to all cake cards
+        document.querySelectorAll('.cake-card').forEach((card, index) => {
+            card.addEventListener('click', () => openModal(index));
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('imageModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98efc0c62248877d',t:'MTc2MDUzNTg4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
